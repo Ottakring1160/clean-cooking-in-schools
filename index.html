@@ -27,12 +27,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="bg-white text-gray-800 font-sans antialiased">
 
   <!-- ========== NAVBAR ========== -->
-  <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+  <nav id="navbar" class="fixed top-0 w-full z-[60] transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 md:h-20">
         <a href="#" class="flex items-center gap-3">
@@ -43,10 +45,10 @@
         </a>
         <div class="hidden md:flex items-center gap-8">
           <a href="#about" class="nav-link text-sm font-medium text-white/80 hover:text-white transition">About</a>
+          <a href="#map" class="nav-link text-sm font-medium text-white/80 hover:text-white transition">Map</a>
           <a href="#impact" class="nav-link text-sm font-medium text-white/80 hover:text-white transition">Impact</a>
-          <a href="#pillars" class="nav-link text-sm font-medium text-white/80 hover:text-white transition">Our Approach</a>
+          <a href="#case-studies" class="nav-link text-sm font-medium text-white/80 hover:text-white transition">Case Studies</a>
           <a href="#partners" class="nav-link text-sm font-medium text-white/80 hover:text-white transition">Partners</a>
-          <a href="#sdgs" class="nav-link text-sm font-medium text-white/80 hover:text-white transition">SDGs</a>
           <a href="#donate" class="bg-flame-500 hover:bg-flame-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all hover:shadow-lg hover:shadow-flame-500/25">Donate Now</a>
         </div>
         <button id="mobile-menu-btn" class="md:hidden text-white p-2" aria-label="Toggle menu">
@@ -54,75 +56,95 @@
         </button>
       </div>
     </div>
-    <!-- Mobile menu -->
     <div id="mobile-menu" class="hidden md:hidden bg-navy-900/95 backdrop-blur-md border-t border-white/10">
       <div class="px-4 py-4 space-y-3">
         <a href="#about" class="mobile-link block text-white/80 hover:text-white py-2 text-sm">About</a>
+        <a href="#map" class="mobile-link block text-white/80 hover:text-white py-2 text-sm">Map</a>
         <a href="#impact" class="mobile-link block text-white/80 hover:text-white py-2 text-sm">Impact</a>
-        <a href="#pillars" class="mobile-link block text-white/80 hover:text-white py-2 text-sm">Our Approach</a>
+        <a href="#case-studies" class="mobile-link block text-white/80 hover:text-white py-2 text-sm">Case Studies</a>
         <a href="#partners" class="mobile-link block text-white/80 hover:text-white py-2 text-sm">Partners</a>
-        <a href="#sdgs" class="mobile-link block text-white/80 hover:text-white py-2 text-sm">SDGs</a>
         <a href="#donate" class="block bg-flame-500 text-white text-center font-semibold px-5 py-2.5 rounded-full mt-2">Donate Now</a>
       </div>
     </div>
   </nav>
 
-  <!-- ========== HERO ========== -->
-  <header class="relative min-h-screen flex items-center overflow-hidden bg-navy-900">
-    <!-- Animated background -->
+  <!-- ========== HERO (Charity Water style) ========== -->
+  <header class="relative min-h-screen bg-navy-900 overflow-hidden">
     <div class="absolute inset-0">
       <div class="absolute inset-0 bg-gradient-to-br from-navy-900 via-navy-800 to-seagreen-600/30"></div>
       <div class="hero-glow absolute top-1/4 -right-32 w-[600px] h-[600px] bg-seagreen-500/20 rounded-full blur-[120px]"></div>
       <div class="hero-glow absolute bottom-0 left-0 w-[400px] h-[400px] bg-flame-500/15 rounded-full blur-[100px]"></div>
-      <!-- Grid pattern -->
       <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
     </div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5 mb-8 animate-fade-in">
-          <span class="w-2 h-2 bg-seagreen-400 rounded-full animate-pulse"></span>
-          <span class="text-sm text-white/90 font-medium">Launched at COP30 &mdash; Belém 2025</span>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 min-h-screen flex items-center">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center w-full">
+        <!-- Left: Message -->
+        <div>
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5 mb-8 animate-fade-in">
+            <span class="w-2 h-2 bg-seagreen-400 rounded-full animate-pulse"></span>
+            <span class="text-sm text-white/90 font-medium">Launched at COP30 &mdash; Bel&eacute;m 2025</span>
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-white leading-[1.1] mb-6 animate-fade-in-up">
+            Every school meal<br/>deserves<br/><span class="text-seagreen-400">clean energy.</span>
+          </h1>
+          <p class="text-lg text-white/60 leading-relaxed mb-8 max-w-lg animate-fade-in-up delay-200">
+            3.2 million people die each year from cooking with polluting fuels. We're changing that &mdash; starting with schools.
+          </p>
+          <div class="flex items-center gap-6 animate-fade-in-up delay-300">
+            <div class="flex items-center gap-3">
+              <div class="flex -space-x-2">
+                <div class="w-8 h-8 rounded-full bg-seagreen-500 border-2 border-navy-900 flex items-center justify-center text-white text-xs font-bold">TZ</div>
+                <div class="w-8 h-8 rounded-full bg-flame-500 border-2 border-navy-900 flex items-center justify-center text-white text-xs font-bold">RW</div>
+                <div class="w-8 h-8 rounded-full bg-gold-500 border-2 border-navy-900 flex items-center justify-center text-white text-xs font-bold">KE</div>
+                <div class="w-8 h-8 rounded-full bg-blue-500 border-2 border-navy-900 flex items-center justify-center text-white text-xs font-bold">+25</div>
+              </div>
+              <span class="text-white/50 text-sm">28 countries engaged</span>
+            </div>
+          </div>
         </div>
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 animate-fade-in-up">
-          Clean Cooking.<br/>
-          <span class="text-seagreen-400">Healthier Schools.</span><br/>
-          A Sustainable Future.
-        </h1>
-        <p class="text-lg sm:text-xl text-white/70 leading-relaxed mb-10 max-w-2xl animate-fade-in-up delay-200">
-          A global partnership accelerating the transition to clean cooking in schools &mdash; connecting energy with food systems to improve health, protect the environment, and transform livelihoods for millions of children.
-        </p>
-        <div class="flex flex-wrap gap-4 animate-fade-in-up delay-300">
-          <a href="#donate" class="inline-flex items-center gap-2 bg-flame-500 hover:bg-flame-600 text-white font-semibold px-8 py-4 rounded-full text-lg transition-all hover:shadow-xl hover:shadow-flame-500/25 hover:-translate-y-0.5">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-            Fund the Mission
-          </a>
-          <a href="#about" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-semibold px-8 py-4 rounded-full text-lg transition-all hover:-translate-y-0.5">
-            Learn More
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </a>
-        </div>
-      </div>
 
-      <!-- Floating stats -->
-      <div class="hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 space-y-4">
-        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 text-center min-w-[160px] animate-float">
-          <div class="text-3xl font-bold text-seagreen-400">2.1B</div>
-          <div class="text-xs text-white/60 mt-1">People lack clean<br/>cooking access</div>
-        </div>
-        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 text-center min-w-[160px] animate-float delay-500">
-          <div class="text-3xl font-bold text-flame-400">3.2M</div>
-          <div class="text-xs text-white/60 mt-1">Premature deaths<br/>annually</div>
-        </div>
-        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 text-center min-w-[160px] animate-float delay-1000">
-          <div class="text-3xl font-bold text-gold-400">28+</div>
-          <div class="text-xs text-white/60 mt-1">Countries<br/>engaged</div>
+        <!-- Right: Donate Card (Charity Water style) -->
+        <div class="animate-fade-in-up delay-300">
+          <div class="bg-white rounded-3xl p-8 shadow-2xl shadow-black/20 max-w-md mx-auto lg:ml-auto">
+            <h3 class="font-display text-2xl font-bold text-navy-900 mb-2">Fund clean cooking</h3>
+            <p class="text-gray-500 text-sm mb-6">100% of your donation goes to transitioning schools from polluting fuels.</p>
+
+            <!-- Toggle: One-time / Monthly -->
+            <div class="flex bg-gray-100 rounded-xl p-1 mb-6">
+              <button id="btn-onetime" class="donate-toggle flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all bg-white text-navy-900 shadow-sm">One-time</button>
+              <button id="btn-monthly" class="donate-toggle flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all text-gray-500">Monthly</button>
+            </div>
+
+            <!-- Amount grid -->
+            <div class="grid grid-cols-3 gap-3 mb-4">
+              <button class="amount-btn border-2 border-gray-200 hover:border-seagreen-500 rounded-xl py-3 text-center font-bold text-navy-900 transition-all" data-amount="25">$25</button>
+              <button class="amount-btn border-2 border-gray-200 hover:border-seagreen-500 rounded-xl py-3 text-center font-bold text-navy-900 transition-all" data-amount="50">$50</button>
+              <button class="amount-btn border-2 border-seagreen-500 bg-seagreen-50 rounded-xl py-3 text-center font-bold text-seagreen-600 transition-all selected" data-amount="100">$100</button>
+              <button class="amount-btn border-2 border-gray-200 hover:border-seagreen-500 rounded-xl py-3 text-center font-bold text-navy-900 transition-all" data-amount="250">$250</button>
+              <button class="amount-btn border-2 border-gray-200 hover:border-seagreen-500 rounded-xl py-3 text-center font-bold text-navy-900 transition-all" data-amount="500">$500</button>
+              <button class="amount-btn border-2 border-gray-200 hover:border-seagreen-500 rounded-xl py-3 text-center font-bold text-navy-900 transition-all" data-amount="1000">$1,000</button>
+            </div>
+
+            <!-- Custom amount -->
+            <div class="relative mb-6">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-semibold">$</span>
+              <input type="text" id="custom-amount" placeholder="Other amount" class="w-full border-2 border-gray-200 focus:border-seagreen-500 rounded-xl py-3 pl-8 pr-4 text-navy-900 font-semibold outline-none transition-colors" />
+            </div>
+
+            <!-- Donate button -->
+            <button class="w-full bg-seagreen-500 hover:bg-seagreen-600 text-white font-bold py-4 rounded-xl text-lg transition-all hover:shadow-lg hover:shadow-seagreen-500/25">
+              Donate <span id="donate-amount-display">$100</span>
+            </button>
+
+            <p class="text-center text-gray-400 text-xs mt-4">Hosted by Sustainable Energy for All (SEforALL)</p>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- Scroll indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce z-10">
       <svg class="w-6 h-6 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
     </div>
   </header>
@@ -134,60 +156,123 @@
         <span class="inline-block text-seagreen-500 font-semibold text-sm uppercase tracking-wider mb-3">Why This Matters</span>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900">The Challenge &amp; The Opportunity</h2>
       </div>
-
       <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
-        <!-- Challenge -->
         <div class="reveal bg-gradient-to-br from-red-50 to-orange-50 border border-red-100 rounded-3xl p-8 lg:p-10">
           <div class="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center mb-6">
             <svg class="w-7 h-7 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
           </div>
           <h3 class="font-display text-2xl font-bold text-navy-900 mb-4">The Challenge</h3>
-          <p class="text-gray-600 leading-relaxed mb-6">
-            Traditional cooking causes <strong class="text-gray-800">3.2 million premature deaths annually</strong> and contributes to climate change. In many regions, school meals are prepared on biomass stoves that expose students, teachers, and cooks to harmful pollution.
-          </p>
+          <p class="text-gray-600 leading-relaxed mb-6">Traditional cooking causes <strong class="text-gray-800">3.2 million premature deaths annually</strong> and contributes to climate change. In many regions, school meals are prepared on biomass stoves that expose students, teachers, and cooks to harmful pollution.</p>
           <ul class="space-y-3">
-            <li class="flex items-start gap-3">
-              <svg class="w-5 h-5 text-red-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
-              <span class="text-gray-600 text-sm">Children collect firewood, leading to missed school days</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="w-5 h-5 text-red-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
-              <span class="text-gray-600 text-sm">Fragmented governance across energy &amp; education systems</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="w-5 h-5 text-red-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
-              <span class="text-gray-600 text-sm">Limited financing and unproven models at scale</span>
-            </li>
+            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-red-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg><span class="text-gray-600 text-sm">Children collect firewood, leading to missed school days</span></li>
+            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-red-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg><span class="text-gray-600 text-sm">Fragmented governance across energy &amp; education systems</span></li>
+            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-red-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg><span class="text-gray-600 text-sm">Limited financing and unproven models at scale</span></li>
           </ul>
         </div>
-
-        <!-- Opportunity -->
         <div class="reveal bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 rounded-3xl p-8 lg:p-10">
           <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center mb-6">
             <svg class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
           </div>
           <h3 class="font-display text-2xl font-bold text-navy-900 mb-4">The Opportunity</h3>
-          <p class="text-gray-600 leading-relaxed mb-6">
-            Transitioning schools to clean cooking offers a <strong class="text-gray-800">high-impact institutional solution</strong> that interconnects energy with food systems, while improving health, environment, and livelihoods.
-          </p>
+          <p class="text-gray-600 leading-relaxed mb-6">Transitioning schools to clean cooking offers a <strong class="text-gray-800">high-impact institutional solution</strong> that interconnects energy with food systems, while improving health, environment, and livelihoods.</p>
           <ul class="space-y-3">
-            <li class="flex items-start gap-3">
-              <svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-              <span class="text-gray-600 text-sm">Transforms local food, energy systems and value chains</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-              <span class="text-gray-600 text-sm">Improves health and reduces emissions at scale</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-              <span class="text-gray-600 text-sm">Entry point for wider community adoption of clean cooking</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-              <span class="text-gray-600 text-sm">Supports School Meals Coalition's 2030 goals</span>
-            </li>
+            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span class="text-gray-600 text-sm">Transforms local food, energy systems and value chains</span></li>
+            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span class="text-gray-600 text-sm">Improves health and reduces emissions at scale</span></li>
+            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span class="text-gray-600 text-sm">Entry point for wider community adoption of clean cooking</span></li>
+            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span class="text-gray-600 text-sm">Supports School Meals Coalition's 2030 goals</span></li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INTERACTIVE MAP (Charity Water style) ========== -->
+  <section id="map" class="py-24 lg:py-32 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-6 reveal">
+        <span class="inline-block text-seagreen-500 font-semibold text-sm uppercase tracking-wider mb-3">Where We Work</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mb-4">Schools with Clean Cooking</h2>
+        <p class="text-gray-500 max-w-2xl mx-auto text-lg">Explore schools transitioning to eCooking solutions across the globe. Each pin represents real progress.</p>
+      </div>
+
+      <!-- Map stats bar -->
+      <div class="reveal flex flex-wrap justify-center gap-6 mb-8">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 bg-seagreen-500 rounded-full"></span>
+          <span class="text-sm text-gray-600"><strong class="text-navy-900">150</strong> Schools Active</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 bg-flame-500 rounded-full"></span>
+          <span class="text-sm text-gray-600"><strong class="text-navy-900">12</strong> Countries</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 bg-gold-500 rounded-full"></span>
+          <span class="text-sm text-gray-600"><strong class="text-navy-900">75,000+</strong> Students Served</span>
+        </div>
+      </div>
+
+      <!-- Map container -->
+      <div class="reveal">
+        <div id="school-map" class="w-full h-[500px] md:h-[600px] rounded-3xl overflow-hidden shadow-xl border border-gray-200"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CIRCLE INFOGRAPHICS (Potential Energy style) ========== -->
+  <section id="impact" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <span class="inline-block text-seagreen-500 font-semibold text-sm uppercase tracking-wider mb-3">The Numbers</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mb-4">Why Clean Cooking Matters</h2>
+      </div>
+
+      <div class="reveal grid md:grid-cols-3 gap-10 lg:gap-16 max-w-5xl mx-auto">
+        <!-- Circle 1 -->
+        <div class="text-center">
+          <div class="relative w-48 h-48 mx-auto mb-6">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="54" fill="none" stroke="#e5e7eb" stroke-width="8"/>
+              <circle class="circle-progress" cx="60" cy="60" r="54" fill="none" stroke="#00A878" stroke-width="8" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="339.29" data-target="135.72"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="text-4xl font-bold text-navy-900">60%</span>
+              <span class="text-xs text-gray-400 mt-1">of schools</span>
+            </div>
+          </div>
+          <h4 class="font-display font-bold text-navy-900 text-lg mb-2">Still Use Biomass</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">In sub-Saharan Africa, the majority of schools still rely on firewood or charcoal for daily meal preparation.</p>
+        </div>
+
+        <!-- Circle 2 -->
+        <div class="text-center">
+          <div class="relative w-48 h-48 mx-auto mb-6">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="54" fill="none" stroke="#e5e7eb" stroke-width="8"/>
+              <circle class="circle-progress" cx="60" cy="60" r="54" fill="none" stroke="#F26522" stroke-width="8" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="339.29" data-target="169.65"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="text-4xl font-bold text-navy-900">50%</span>
+              <span class="text-xs text-gray-400 mt-1">reduction</span>
+            </div>
+          </div>
+          <h4 class="font-display font-bold text-navy-900 text-lg mb-2">Cooking Time Halved</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">eCooking pilots in Tanzania showed cooking time fell by half, enabling more predictable meal service.</p>
+        </div>
+
+        <!-- Circle 3 -->
+        <div class="text-center">
+          <div class="relative w-48 h-48 mx-auto mb-6">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="54" fill="none" stroke="#e5e7eb" stroke-width="8"/>
+              <circle class="circle-progress" cx="60" cy="60" r="54" fill="none" stroke="#F5A623" stroke-width="8" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="339.29" data-target="30.54"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="text-4xl font-bold text-navy-900">91%</span>
+              <span class="text-xs text-gray-400 mt-1">acceptance</span>
+            </div>
+          </div>
+          <h4 class="font-display font-bold text-navy-900 text-lg mb-2">Community Buy-in</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Cooks, students, parents, and local leaders overwhelmingly accept and prefer the eCooking transition.</p>
         </div>
       </div>
     </div>
@@ -199,9 +284,7 @@
       <div class="text-center mb-16 reveal">
         <span class="inline-block text-seagreen-500 font-semibold text-sm uppercase tracking-wider mb-3">What We Do</span>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mb-4">Bringing Ambition to Action</h2>
-        <p class="text-gray-500 max-w-2xl mx-auto text-lg">The platform convenes governments, delivery partners, and financiers around a shared approach to clean cooking in schools.</p>
       </div>
-
       <div class="grid md:grid-cols-3 gap-8">
         <div class="reveal group bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-seagreen-200 hover:-translate-y-1">
           <div class="w-16 h-16 bg-seagreen-500/10 group-hover:bg-seagreen-500 rounded-2xl flex items-center justify-center mb-6 transition-colors duration-300">
@@ -210,7 +293,6 @@
           <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Country Action</h3>
           <p class="text-gray-500 leading-relaxed">Supporting governments in prioritising, planning, implementing, and tracking clean cooking transitions through data, technical assistance, and delivery partnerships.</p>
         </div>
-
         <div class="reveal group bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-flame-200 hover:-translate-y-1">
           <div class="w-16 h-16 bg-flame-500/10 group-hover:bg-flame-500 rounded-2xl flex items-center justify-center mb-6 transition-colors duration-300">
             <svg class="w-8 h-8 text-flame-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -218,7 +300,6 @@
           <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Financing Transitions</h3>
           <p class="text-gray-500 leading-relaxed">Mobilising public and private resources to support scalable, sustainable transitions, including through blended finance and carbon finance mechanisms.</p>
         </div>
-
         <div class="reveal group bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-gold-400 hover:-translate-y-1">
           <div class="w-16 h-16 bg-gold-500/10 group-hover:bg-gold-500 rounded-2xl flex items-center justify-center mb-6 transition-colors duration-300">
             <svg class="w-8 h-8 text-gold-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
@@ -230,134 +311,123 @@
     </div>
   </section>
 
-  <!-- ========== IMPACT / KPI COUNTER ========== -->
-  <section id="impact" class="py-24 lg:py-32 bg-navy-900 relative overflow-hidden">
+  <!-- ========== CASE STUDIES (Potential Energy style) ========== -->
+  <section id="case-studies" class="py-24 lg:py-32 bg-navy-900 relative overflow-hidden">
     <div class="absolute inset-0">
       <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-seagreen-500/10 rounded-full blur-[120px]"></div>
       <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-flame-500/10 rounded-full blur-[100px]"></div>
     </div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16 reveal">
-        <span class="inline-block text-seagreen-400 font-semibold text-sm uppercase tracking-wider mb-3">Our Targets</span>
-        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Impact by 2030</h2>
-        <p class="text-white/50 max-w-2xl mx-auto text-lg">Nutritious school meals powered by sustainable energy solutions for every child.</p>
+        <span class="inline-block text-seagreen-400 font-semibold text-sm uppercase tracking-wider mb-3">Evidence from the Field</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Case Studies</h2>
+        <p class="text-white/50 max-w-2xl mx-auto text-lg">Real results from real schools. Proof that clean cooking works.</p>
       </div>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-        <div class="reveal text-center bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8">
-          <div class="text-4xl lg:text-5xl font-bold text-seagreen-400 mb-2" data-count="5000" data-suffix="">
-            <span class="counter">0</span>
+      <div class="grid lg:grid-cols-3 gap-8">
+        <!-- Case Study 1: Tanzania (real data) -->
+        <div class="reveal lg:col-span-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden group hover:border-seagreen-500/30 transition-all">
+          <div class="h-48 bg-gradient-to-br from-seagreen-600 to-seagreen-500 flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-black/10"></div>
+            <div class="relative text-center p-6">
+              <span class="text-seagreen-100 text-sm font-medium uppercase tracking-wider">Featured</span>
+              <h3 class="font-display text-3xl font-bold text-white mt-2">Tanzania</h3>
+              <p class="text-white/80 text-sm mt-1">Kibasila Primary School &mdash; Dar es Salaam</p>
+            </div>
           </div>
-          <div class="text-white/80 font-medium mb-1">Schools Transitioned</div>
-          <div class="text-white/40 text-sm">to clean cooking solutions</div>
-        </div>
-        <div class="reveal text-center bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8">
-          <div class="text-4xl lg:text-5xl font-bold text-flame-400 mb-2" data-count="100" data-prefix="$" data-suffix="M">
-            <span class="counter">0</span>
+          <div class="p-8">
+            <div class="grid grid-cols-3 gap-4 mb-6">
+              <div class="text-center">
+                <div class="text-2xl font-bold text-seagreen-400">50%</div>
+                <div class="text-white/50 text-xs mt-1">Faster cooking</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl font-bold text-flame-400">70%</div>
+                <div class="text-white/50 text-xs mt-1">Cost reduction</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl font-bold text-gold-400">100%</div>
+                <div class="text-white/50 text-xs mt-1">Community acceptance</div>
+              </div>
+            </div>
+            <p class="text-white/60 text-sm leading-relaxed mb-4">Early evidence shows eCooking in schools is operationally viable, cost-effective, and accepted by cooks, students, parents, and local leaders. Energy costs dropped sharply and cooking time fell by about half.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-seagreen-500/20 text-seagreen-400 text-xs px-3 py-1 rounded-full">eCooking</span>
+              <span class="bg-seagreen-500/20 text-seagreen-400 text-xs px-3 py-1 rounded-full">Grid-connected</span>
+              <span class="bg-seagreen-500/20 text-seagreen-400 text-xs px-3 py-1 rounded-full">SEforALL + WFP</span>
+            </div>
           </div>
-          <div class="text-white/80 font-medium mb-1">Finance Mobilised</div>
-          <div class="text-white/40 text-sm">public, private &amp; philanthropic</div>
-        </div>
-        <div class="reveal text-center bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8">
-          <div class="text-4xl lg:text-5xl font-bold text-gold-400 mb-2" data-count="2.5" data-suffix="M" data-decimals="1">
-            <span class="counter">0</span>
-          </div>
-          <div class="text-white/80 font-medium mb-1">Students Reached</div>
-          <div class="text-white/40 text-sm">across partner countries</div>
-        </div>
-        <div class="reveal text-center bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8">
-          <div class="text-4xl lg:text-5xl font-bold text-sky-200 mb-2" data-count="200" data-suffix="+">
-            <span class="counter">0</span>
-          </div>
-          <div class="text-white/80 font-medium mb-1">Partners &amp; Countries</div>
-          <div class="text-white/40 text-sm">engaged in the platform</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== STRATEGIC POSITIONING ========== -->
-  <section class="py-24 lg:py-32 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16 reveal">
-        <span class="inline-block text-seagreen-500 font-semibold text-sm uppercase tracking-wider mb-3">Strategic Position</span>
-        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mb-4">Bridging Energy &amp; Nutrition</h2>
-        <p class="text-gray-500 max-w-3xl mx-auto text-lg">The Platform is the bridge between Mission 300 and the School Meals Coalition &mdash; connecting energy access and school meals through clean cooking.</p>
-      </div>
-
-      <div class="reveal grid md:grid-cols-3 gap-6 items-center max-w-5xl mx-auto">
-        <!-- Mission 300 -->
-        <div class="bg-sky-100/60 border border-sky-200 rounded-3xl p-8 text-center">
-          <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mx-auto mb-5">
-            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          </div>
-          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Mission 300</h3>
-          <p class="text-gray-500 text-sm">Providing 300 million people in Africa access to electricity across ~40 countries</p>
         </div>
 
-        <!-- Platform (center, highlighted) -->
-        <div class="bg-gradient-to-b from-seagreen-500 to-seagreen-600 rounded-3xl p-8 text-center shadow-xl shadow-seagreen-500/20 md:-my-4">
-          <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-5">
-            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+        <!-- Case Studies 2 & 3 (placeholders) -->
+        <div class="space-y-8">
+          <div class="reveal bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden hover:border-flame-500/30 transition-all">
+            <div class="h-32 bg-gradient-to-br from-flame-600 to-flame-500 flex items-center justify-center">
+              <div class="text-center">
+                <h3 class="font-display text-2xl font-bold text-white">Rwanda</h3>
+                <p class="text-white/80 text-xs mt-1">Pilot programme &mdash; Coming 2026</p>
+              </div>
+            </div>
+            <div class="p-6">
+              <p class="text-white/60 text-sm leading-relaxed mb-3">National school feeding programme integration with clean cooking infrastructure across 50 pilot schools.</p>
+              <span class="inline-flex items-center gap-1 text-flame-400 text-xs font-medium">
+                <span class="w-1.5 h-1.5 bg-flame-400 rounded-full animate-pulse"></span> In planning
+              </span>
+            </div>
           </div>
-          <h3 class="font-display text-lg font-bold text-white mb-2">Clean Cooking in Schools</h3>
-          <p class="text-white/80 text-sm">Reaching schools and students with clean and modern cooking solutions across 10+ countries</p>
-        </div>
 
-        <!-- School Meals Coalition -->
-        <div class="bg-orange-50/60 border border-orange-200 rounded-3xl p-8 text-center">
-          <div class="w-16 h-16 bg-orange-500/10 rounded-2xl flex items-center justify-center mx-auto mb-5">
-            <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+          <div class="reveal bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden hover:border-gold-400/30 transition-all">
+            <div class="h-32 bg-gradient-to-br from-gold-500 to-gold-400 flex items-center justify-center">
+              <div class="text-center">
+                <h3 class="font-display text-2xl font-bold text-white">Kenya</h3>
+                <p class="text-white/80 text-xs mt-1">Feasibility assessment underway</p>
+              </div>
+            </div>
+            <div class="p-6">
+              <p class="text-white/60 text-sm leading-relaxed mb-3">Stakeholder mapping and readiness assessment for clean cooking transitions across school districts.</p>
+              <span class="inline-flex items-center gap-1 text-gold-400 text-xs font-medium">
+                <span class="w-1.5 h-1.5 bg-gold-400 rounded-full animate-pulse"></span> Assessment phase
+              </span>
+            </div>
           </div>
-          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">School Meals Coalition</h3>
-          <p class="text-gray-500 text-sm">Ensuring every child has access to a healthy, nutritious daily meal in school by 2030</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== 4 PILLARS ========== -->
-  <section id="pillars" class="py-24 lg:py-32 bg-gray-50">
+  <!-- ========== FOUR PILLARS ========== -->
+  <section id="pillars" class="py-24 lg:py-32 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16 reveal">
         <span class="inline-block text-seagreen-500 font-semibold text-sm uppercase tracking-wider mb-3">Our Framework</span>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mb-4">Four Pillars of Action</h2>
-        <p class="text-gray-500 max-w-2xl mx-auto text-lg">A comprehensive approach to delivering clean cooking transitions in schools at scale.</p>
       </div>
-
       <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
-        <!-- Pillar 1 -->
-        <div class="reveal group bg-white rounded-3xl p-8 lg:p-10 border border-gray-100 hover:border-seagreen-200 hover:shadow-lg transition-all duration-300">
+        <div class="reveal group bg-gray-50 rounded-3xl p-8 lg:p-10 border border-gray-100 hover:border-seagreen-200 hover:shadow-lg transition-all duration-300">
           <div class="flex items-center gap-4 mb-5">
             <span class="w-12 h-12 bg-seagreen-500 rounded-2xl flex items-center justify-center text-white font-bold text-lg shrink-0">1</span>
             <h3 class="font-display text-xl font-bold text-navy-900">Governance &amp; Platform Establishment</h3>
           </div>
           <p class="text-gray-500 leading-relaxed">Define governance model and processes, develop platform concept note, establish data governance and partnership agreements, and formalise hosting arrangements.</p>
         </div>
-
-        <!-- Pillar 2 -->
-        <div class="reveal group bg-white rounded-3xl p-8 lg:p-10 border border-gray-100 hover:border-flame-200 hover:shadow-lg transition-all duration-300">
+        <div class="reveal group bg-gray-50 rounded-3xl p-8 lg:p-10 border border-gray-100 hover:border-flame-200 hover:shadow-lg transition-all duration-300">
           <div class="flex items-center gap-4 mb-5">
             <span class="w-12 h-12 bg-flame-500 rounded-2xl flex items-center justify-center text-white font-bold text-lg shrink-0">2</span>
             <h3 class="font-display text-xl font-bold text-navy-900">Country Action Mechanisms</h3>
           </div>
           <p class="text-gray-500 leading-relaxed">Map stakeholders, develop the country action toolkit, engage governments, establish delivery partnerships, and define monitoring and tracking systems.</p>
         </div>
-
-        <!-- Pillar 3 -->
-        <div class="reveal group bg-white rounded-3xl p-8 lg:p-10 border border-gray-100 hover:border-gold-400 hover:shadow-lg transition-all duration-300">
+        <div class="reveal group bg-gray-50 rounded-3xl p-8 lg:p-10 border border-gray-100 hover:border-gold-400 hover:shadow-lg transition-all duration-300">
           <div class="flex items-center gap-4 mb-5">
             <span class="w-12 h-12 bg-gold-500 rounded-2xl flex items-center justify-center text-white font-bold text-lg shrink-0">3</span>
-            <h3 class="font-display text-xl font-bold text-navy-900">Financing &amp; Carbon Finance Architecture</h3>
+            <h3 class="font-display text-xl font-bold text-navy-900">Financing &amp; Carbon Finance</h3>
           </div>
           <p class="text-gray-500 leading-relaxed">Map financing pathways, tailor a carbon finance pathway for schools, develop country investment cases, and establish financing partnerships for scale.</p>
         </div>
-
-        <!-- Pillar 4 -->
-        <div class="reveal group bg-white rounded-3xl p-8 lg:p-10 border border-gray-100 hover:border-sky-200 hover:shadow-lg transition-all duration-300">
+        <div class="reveal group bg-gray-50 rounded-3xl p-8 lg:p-10 border border-gray-100 hover:border-sky-200 hover:shadow-lg transition-all duration-300">
           <div class="flex items-center gap-4 mb-5">
             <span class="w-12 h-12 bg-blue-500 rounded-2xl flex items-center justify-center text-white font-bold text-lg shrink-0">4</span>
-            <h3 class="font-display text-xl font-bold text-navy-900">Global Advocacy &amp; Awareness Raising</h3>
+            <h3 class="font-display text-xl font-bold text-navy-900">Global Advocacy &amp; Awareness</h3>
           </div>
           <p class="text-gray-500 leading-relaxed">Develop brand and narratives, secure endorsements, and deliver advocacy plans and materials for key global moments like COP and G20.</p>
         </div>
@@ -365,252 +435,167 @@
     </div>
   </section>
 
-  <!-- ========== THEORY OF CHANGE (simplified) ========== -->
-  <section class="py-24 lg:py-32 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16 reveal">
-        <span class="inline-block text-seagreen-500 font-semibold text-sm uppercase tracking-wider mb-3">Theory of Change</span>
-        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mb-4">Our Path to Impact</h2>
-      </div>
-
-      <div class="reveal relative">
-        <!-- Timeline -->
-        <div class="hidden lg:block absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-seagreen-500 via-flame-500 to-gold-500 rounded-full -translate-y-1/2"></div>
-        <div class="grid lg:grid-cols-4 gap-8">
-          <div class="relative bg-seagreen-50 border border-seagreen-100 rounded-3xl p-8 text-center">
-            <div class="lg:absolute lg:-top-5 lg:left-1/2 lg:-translate-x-1/2 w-10 h-10 bg-seagreen-500 rounded-full flex items-center justify-center text-white font-bold mx-auto mb-4 lg:mb-0 shadow-lg shadow-seagreen-500/30">1</div>
-            <div class="lg:mt-8">
-              <h4 class="font-display font-bold text-navy-900 mb-2 text-lg">Activities</h4>
-              <p class="text-gray-500 text-sm">Convene partners, set governance, equip countries with tools, mobilise finance, and drive advocacy.</p>
-            </div>
-          </div>
-          <div class="relative bg-emerald-50 border border-emerald-100 rounded-3xl p-8 text-center">
-            <div class="lg:absolute lg:-top-5 lg:left-1/2 lg:-translate-x-1/2 w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center text-white font-bold mx-auto mb-4 lg:mb-0 shadow-lg shadow-emerald-500/30">2</div>
-            <div class="lg:mt-8">
-              <h4 class="font-display font-bold text-navy-900 mb-2 text-lg">Short-term Outcomes</h4>
-              <p class="text-gray-500 text-sm">Governance, tools, delivery partners, results tracking, and financing architecture in place. Year 1&ndash;2.</p>
-            </div>
-          </div>
-          <div class="relative bg-orange-50 border border-orange-100 rounded-3xl p-8 text-center">
-            <div class="lg:absolute lg:-top-5 lg:left-1/2 lg:-translate-x-1/2 w-10 h-10 bg-flame-500 rounded-full flex items-center justify-center text-white font-bold mx-auto mb-4 lg:mb-0 shadow-lg shadow-flame-500/30">3</div>
-            <div class="lg:mt-8">
-              <h4 class="font-display font-bold text-navy-900 mb-2 text-lg">Intermediate Outcomes</h4>
-              <p class="text-gray-500 text-sm">Clean cooking institutionalised, embedded in delivery systems, scaled across countries. Year 3&ndash;5.</p>
-            </div>
-          </div>
-          <div class="relative bg-amber-50 border border-amber-100 rounded-3xl p-8 text-center">
-            <div class="lg:absolute lg:-top-5 lg:left-1/2 lg:-translate-x-1/2 w-10 h-10 bg-gold-500 rounded-full flex items-center justify-center text-white font-bold mx-auto mb-4 lg:mb-0 shadow-lg shadow-gold-500/30">4</div>
-            <div class="lg:mt-8">
-              <h4 class="font-display font-bold text-navy-900 mb-2 text-lg">Impact by 2030</h4>
-              <p class="text-gray-500 text-sm">Nutritious school meals powered by sustainable energy for every child through a just and equitable transition.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== PARTNER STRUCTURE ========== -->
-  <section id="partners" class="py-24 lg:py-32 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-16 reveal">
-        <span class="inline-block text-seagreen-500 font-semibold text-sm uppercase tracking-wider mb-3">Our Network</span>
-        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mb-4">Partner Structure</h2>
-        <p class="text-gray-500 max-w-2xl mx-auto text-lg">A multi-layered governance structure ensuring coordination, accountability, and impact at every level.</p>
-      </div>
-
-      <!-- Structure diagram -->
-      <div class="reveal max-w-4xl mx-auto mb-20">
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="bg-navy-900 rounded-3xl p-6 text-center text-white">
-            <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            </div>
-            <h4 class="font-display font-bold mb-2">Steering Committee</h4>
-            <p class="text-white/60 text-xs">Sets priorities, endorses work plans, reviews progress</p>
-          </div>
-          <div class="bg-seagreen-500 rounded-3xl p-6 text-center text-white">
-            <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
-            </div>
-            <h4 class="font-display font-bold mb-2">Country Partners</h4>
-            <p class="text-white/80 text-xs">Governments integrating clean cooking into national plans</p>
-          </div>
-          <div class="bg-flame-500 rounded-3xl p-6 text-center text-white">
-            <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
-            </div>
-            <h4 class="font-display font-bold mb-2">Delivery Partners</h4>
-            <p class="text-white/80 text-xs">Technical assistance, implementation, data &amp; innovation</p>
-          </div>
-          <div class="bg-gold-500 rounded-3xl p-6 text-center text-white">
-            <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-            </div>
-            <h4 class="font-display font-bold mb-2">Group of Friends</h4>
-            <p class="text-white/80 text-xs">Philanthropy, private sector, academia &amp; advocacy</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Founding partners -->
-      <div class="reveal text-center mb-10">
-        <h3 class="font-display text-2xl font-bold text-navy-900 mb-2">Founding Partners</h3>
-        <p class="text-gray-500">Convened by leading global institutions committed to sustainable development.</p>
-      </div>
-      <div class="reveal flex flex-wrap justify-center gap-x-8 gap-y-4 items-center max-w-4xl mx-auto opacity-70">
-        <!-- Partner names as styled text badges -->
-        <span class="bg-white border border-gray-200 rounded-full px-5 py-2 text-sm font-medium text-navy-900 shadow-sm">SEforALL</span>
-        <span class="bg-white border border-gray-200 rounded-full px-5 py-2 text-sm font-medium text-navy-900 shadow-sm">World Food Programme</span>
-        <span class="bg-white border border-gray-200 rounded-full px-5 py-2 text-sm font-medium text-navy-900 shadow-sm">School Meals Coalition</span>
-        <span class="bg-white border border-gray-200 rounded-full px-5 py-2 text-sm font-medium text-navy-900 shadow-sm">UK FCDO / MECS</span>
-        <span class="bg-white border border-gray-200 rounded-full px-5 py-2 text-sm font-medium text-navy-900 shadow-sm">World Bank &ndash; ESMAP</span>
-        <span class="bg-white border border-gray-200 rounded-full px-5 py-2 text-sm font-medium text-navy-900 shadow-sm">Government of Iceland</span>
-        <span class="bg-white border border-gray-200 rounded-full px-5 py-2 text-sm font-medium text-navy-900 shadow-sm">Forward7</span>
-        <span class="bg-white border border-gray-200 rounded-full px-5 py-2 text-sm font-medium text-navy-900 shadow-sm">Global Platform for Action</span>
-        <span class="bg-white border border-gray-200 rounded-full px-5 py-2 text-sm font-medium text-navy-900 shadow-sm">Lightrock</span>
-        <span class="bg-white border border-gray-200 rounded-full px-5 py-2 text-sm font-medium text-navy-900 shadow-sm">Middle East Green Initiative</span>
-      </div>
-
-      <!-- Country count -->
-      <div class="reveal mt-16 grid sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
-        <div class="bg-white rounded-2xl p-6 text-center border border-gray-100">
-          <div class="text-3xl font-bold text-seagreen-500">28+</div>
-          <div class="text-gray-500 text-sm mt-1">Member Countries</div>
-        </div>
-        <div class="bg-white rounded-2xl p-6 text-center border border-gray-100">
-          <div class="text-3xl font-bold text-flame-500">16+</div>
-          <div class="text-gray-500 text-sm mt-1">Partner Organizations</div>
-        </div>
-        <div class="bg-white rounded-2xl p-6 text-center border border-gray-100">
-          <div class="text-3xl font-bold text-gold-500">5</div>
-          <div class="text-gray-500 text-sm mt-1">WFP Country Offices</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ========== SDGs ========== -->
-  <section id="sdgs" class="py-24 lg:py-32 bg-white">
+  <section id="sdgs" class="py-24 lg:py-32 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16 reveal">
         <span class="inline-block text-seagreen-500 font-semibold text-sm uppercase tracking-wider mb-3">Global Goals</span>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mb-4">Advancing the SDGs</h2>
-        <p class="text-gray-500 max-w-2xl mx-auto text-lg">Clean cooking in schools directly advances multiple Sustainable Development Goals.</p>
       </div>
-
-      <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-        <!-- Primary SDGs -->
-        <div class="reveal">
-          <h3 class="font-display text-lg font-bold text-navy-900 mb-6 flex items-center gap-2">
-            <span class="w-3 h-3 bg-seagreen-500 rounded-full"></span>
-            Primary SDGs
-          </h3>
-          <div class="space-y-4">
-            <div class="flex items-start gap-4 bg-emerald-50 rounded-2xl p-5">
-              <div class="w-12 h-12 bg-[#FCC30B] rounded-xl flex items-center justify-center text-white font-bold text-sm shrink-0">7</div>
-              <div>
-                <h4 class="font-semibold text-navy-900">Affordable &amp; Clean Energy</h4>
-                <p class="text-gray-500 text-sm mt-1">Delivers clean cooking access and improved energy service at schools.</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-4 bg-emerald-50 rounded-2xl p-5">
-              <div class="w-12 h-12 bg-[#4C9F38] rounded-xl flex items-center justify-center text-white font-bold text-sm shrink-0">3</div>
-              <div>
-                <h4 class="font-semibold text-navy-900">Good Health &amp; Well-being</h4>
-                <p class="text-gray-500 text-sm mt-1">Cuts exposure to cooking smoke and reduces burn risks.</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-4 bg-emerald-50 rounded-2xl p-5">
-              <div class="w-12 h-12 bg-[#C5192D] rounded-xl flex items-center justify-center text-white font-bold text-sm shrink-0">4</div>
-              <div>
-                <h4 class="font-semibold text-navy-900">Quality Education</h4>
-                <p class="text-gray-500 text-sm mt-1">More reliable meal preparation, better attendance and retention.</p>
-              </div>
-            </div>
-          </div>
+      <div class="reveal flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
+        <div class="flex items-center gap-3 bg-white rounded-2xl px-6 py-4 border border-gray-100 shadow-sm">
+          <div class="w-12 h-12 bg-[#FCC30B] rounded-xl flex items-center justify-center text-white font-bold">7</div>
+          <div><div class="font-semibold text-navy-900 text-sm">Clean Energy</div><div class="text-gray-400 text-xs">Primary</div></div>
         </div>
-
-        <!-- Secondary SDGs -->
-        <div class="reveal">
-          <h3 class="font-display text-lg font-bold text-navy-900 mb-6 flex items-center gap-2">
-            <span class="w-3 h-3 bg-flame-500 rounded-full"></span>
-            Strong Co-benefits
-          </h3>
-          <div class="space-y-4">
-            <div class="flex items-start gap-4 bg-orange-50 rounded-2xl p-5">
-              <div class="w-12 h-12 bg-[#DDA63A] rounded-xl flex items-center justify-center text-white font-bold text-sm shrink-0">2</div>
-              <div>
-                <h4 class="font-semibold text-navy-900">Zero Hunger</h4>
-                <p class="text-gray-500 text-sm mt-1">Improves delivery of school meals &mdash; reliability, scale, and safety.</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-4 bg-orange-50 rounded-2xl p-5">
-              <div class="w-12 h-12 bg-[#FF3A21] rounded-xl flex items-center justify-center text-white font-bold text-sm shrink-0">5</div>
-              <div>
-                <h4 class="font-semibold text-navy-900">Gender Equality</h4>
-                <p class="text-gray-500 text-sm mt-1">Benefits women cooks and girls involved in fuel collection.</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-4 bg-orange-50 rounded-2xl p-5">
-              <div class="w-12 h-12 bg-[#3F7E44] rounded-xl flex items-center justify-center text-white font-bold text-sm shrink-0">13</div>
-              <div>
-                <h4 class="font-semibold text-navy-900">Climate Action</h4>
-                <p class="text-gray-500 text-sm mt-1">Reduces emissions by replacing polluting fuels at scale.</p>
-              </div>
-            </div>
-          </div>
+        <div class="flex items-center gap-3 bg-white rounded-2xl px-6 py-4 border border-gray-100 shadow-sm">
+          <div class="w-12 h-12 bg-[#4C9F38] rounded-xl flex items-center justify-center text-white font-bold">3</div>
+          <div><div class="font-semibold text-navy-900 text-sm">Good Health</div><div class="text-gray-400 text-xs">Primary</div></div>
+        </div>
+        <div class="flex items-center gap-3 bg-white rounded-2xl px-6 py-4 border border-gray-100 shadow-sm">
+          <div class="w-12 h-12 bg-[#C5192D] rounded-xl flex items-center justify-center text-white font-bold">4</div>
+          <div><div class="font-semibold text-navy-900 text-sm">Quality Education</div><div class="text-gray-400 text-xs">Primary</div></div>
+        </div>
+        <div class="flex items-center gap-3 bg-white rounded-2xl px-6 py-4 border border-gray-100 shadow-sm">
+          <div class="w-12 h-12 bg-[#DDA63A] rounded-xl flex items-center justify-center text-white font-bold">2</div>
+          <div><div class="font-semibold text-navy-900 text-sm">Zero Hunger</div><div class="text-gray-400 text-xs">Co-benefit</div></div>
+        </div>
+        <div class="flex items-center gap-3 bg-white rounded-2xl px-6 py-4 border border-gray-100 shadow-sm">
+          <div class="w-12 h-12 bg-[#FF3A21] rounded-xl flex items-center justify-center text-white font-bold">5</div>
+          <div><div class="font-semibold text-navy-900 text-sm">Gender Equality</div><div class="text-gray-400 text-xs">Co-benefit</div></div>
+        </div>
+        <div class="flex items-center gap-3 bg-white rounded-2xl px-6 py-4 border border-gray-100 shadow-sm">
+          <div class="w-12 h-12 bg-[#3F7E44] rounded-xl flex items-center justify-center text-white font-bold">13</div>
+          <div><div class="font-semibold text-navy-900 text-sm">Climate Action</div><div class="text-gray-400 text-xs">Co-benefit</div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== TANZANIA CASE STUDY ========== -->
-  <section class="py-24 lg:py-32 bg-navy-900 relative overflow-hidden">
-    <div class="absolute inset-0">
-      <div class="absolute top-1/4 left-0 w-[400px] h-[400px] bg-seagreen-500/10 rounded-full blur-[100px]"></div>
-    </div>
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center reveal">
-        <span class="inline-block text-seagreen-400 font-semibold text-sm uppercase tracking-wider mb-3">Evidence from the Field</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-6">Tanzania: From Demonstrator to Scale</h2>
-        <p class="text-white/60 text-lg mb-12">Early evidence from the Kibasila pilot shows eCooking in schools is operationally viable, cost-effective, and accepted by communities.</p>
+  <!-- ========== PARTNER CAROUSEL (Potential Energy style) ========== -->
+  <section id="partners" class="py-20 bg-white border-t border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <span class="inline-block text-seagreen-500 font-semibold text-sm uppercase tracking-wider mb-3">Our Network</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 mb-2">Trusted By Global Leaders</h2>
+        <p class="text-gray-500">Founding partners and delivery organizations driving change together.</p>
       </div>
+    </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
-        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6">
-          <div class="text-seagreen-400 mb-3">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-          </div>
-          <h4 class="text-white font-semibold mb-2">Cost Savings</h4>
-          <p class="text-white/50 text-sm">Energy costs dropped sharply with the transition to electric cooking.</p>
+    <!-- Infinite scroll carousel -->
+    <div class="reveal overflow-hidden relative">
+      <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10"></div>
+
+      <div class="partner-track flex gap-8 animate-scroll">
+        <!-- Row 1 (duplicated for seamless loop) -->
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">SEforALL</span>
         </div>
-        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6">
-          <div class="text-flame-400 mb-3">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </div>
-          <h4 class="text-white font-semibold mb-2">50% Faster</h4>
-          <p class="text-white/50 text-sm">Cooking time fell by about half, enabling more predictable meal service.</p>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">World Food Programme</span>
         </div>
-        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6">
-          <div class="text-gold-400 mb-3">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
-          </div>
-          <h4 class="text-white font-semibold mb-2">Community Buy-in</h4>
-          <p class="text-white/50 text-sm">Accepted by cooks, students, parents, and local leaders.</p>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">School Meals Coalition</span>
         </div>
-        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6">
-          <div class="text-sky-200 mb-3">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-          </div>
-          <h4 class="text-white font-semibold mb-2">Scalable Design</h4>
-          <p class="text-white/50 text-sm">Multiple kitchen typologies suited to different school contexts.</p>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">UK FCDO / MECS</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">World Bank &ndash; ESMAP</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">Gov. of Iceland</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">Forward7</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">Global Platform for Action</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">Lightrock</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">SNV</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">IRENA</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">UNICEF</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">OPEC Fund</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">Rockefeller Foundation</span>
+        </div>
+        <!-- Duplicate set for seamless loop -->
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">SEforALL</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">World Food Programme</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">School Meals Coalition</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">UK FCDO / MECS</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">World Bank &ndash; ESMAP</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">Gov. of Iceland</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">Forward7</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">Global Platform for Action</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">Lightrock</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">SNV</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">IRENA</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">UNICEF</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">OPEC Fund</span>
+        </div>
+        <div class="partner-item shrink-0 bg-gray-50 border border-gray-100 rounded-2xl px-8 py-5 flex items-center justify-center min-w-[200px] h-20">
+          <span class="font-display font-bold text-navy-900/70 text-sm whitespace-nowrap">Rockefeller Foundation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Partner count -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+      <div class="reveal grid grid-cols-3 gap-6 max-w-2xl mx-auto">
+        <div class="text-center">
+          <div class="text-3xl font-bold text-seagreen-500">28+</div>
+          <div class="text-gray-500 text-sm mt-1">Countries</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-flame-500">16+</div>
+          <div class="text-gray-500 text-sm mt-1">Delivery Partners</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold-500">5</div>
+          <div class="text-gray-500 text-sm mt-1">WFP Offices</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== DONATE / CTA ========== -->
+  <!-- ========== DONATE CTA (bottom) ========== -->
   <section id="donate" class="py-24 lg:py-32 bg-gradient-to-br from-flame-500 via-flame-600 to-flame-500 relative overflow-hidden">
     <div class="absolute inset-0">
       <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-[120px]"></div>
@@ -618,42 +603,17 @@
     </div>
     <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <div class="reveal">
-        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-full px-4 py-1.5 mb-8">
-          <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
-          <span class="text-sm text-white font-medium">Make a Difference</span>
-        </div>
-        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">Fund Clean Cooking in Schools</h2>
-        <p class="text-white/80 text-lg max-w-2xl mx-auto mb-10">
-          Your contribution helps transition schools from polluting fuels to clean cooking solutions &mdash; improving health for millions of children, reducing emissions, and transforming communities.
-        </p>
-
-        <!-- Donation tiers -->
-        <div class="grid sm:grid-cols-3 gap-4 mb-10 max-w-2xl mx-auto">
-          <button class="donate-tier bg-white/10 hover:bg-white/20 backdrop-blur-sm border-2 border-white/30 hover:border-white text-white rounded-2xl p-6 transition-all" data-amount="50">
-            <div class="text-3xl font-bold mb-1">$50</div>
-            <div class="text-white/70 text-sm">Clean cooking supplies for one classroom</div>
-          </button>
-          <button class="donate-tier bg-white/20 hover:bg-white/30 backdrop-blur-sm border-2 border-white text-white rounded-2xl p-6 transition-all scale-105 shadow-xl" data-amount="250">
-            <div class="text-3xl font-bold mb-1">$250</div>
-            <div class="text-white/70 text-sm">Support one school's transition</div>
-          </button>
-          <button class="donate-tier bg-white/10 hover:bg-white/20 backdrop-blur-sm border-2 border-white/30 hover:border-white text-white rounded-2xl p-6 transition-all" data-amount="1000">
-            <div class="text-3xl font-bold mb-1">$1,000</div>
-            <div class="text-white/70 text-sm">Help a community go clean</div>
-          </button>
-        </div>
-
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">Every meal matters.<br/>Fund the transition.</h2>
+        <p class="text-white/80 text-lg max-w-2xl mx-auto mb-10">Your contribution transitions schools from polluting fuels to clean cooking &mdash; improving health for millions of children and reducing emissions.</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <a href="#" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-100 text-flame-600 font-bold px-10 py-4 rounded-full text-lg transition-all hover:shadow-xl hover:-translate-y-0.5">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
             Donate Now
           </a>
-          <a href="#" class="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/10 border-2 border-white/50 text-white font-bold px-10 py-4 rounded-full text-lg transition-all hover:-translate-y-0.5">
+          <a href="#" class="inline-flex items-center justify-center gap-2 border-2 border-white/50 hover:bg-white/10 text-white font-bold px-10 py-4 rounded-full text-lg transition-all hover:-translate-y-0.5">
             Become a Partner
           </a>
         </div>
-
-        <p class="text-white/50 text-sm mt-8">All donations support the Platform for Clean Cooking in Schools, hosted by Sustainable Energy for All (SEforALL).</p>
       </div>
     </div>
   </section>
@@ -662,7 +622,6 @@
   <footer class="bg-navy-900 pt-16 pb-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid md:grid-cols-4 gap-8 pb-12 border-b border-white/10">
-        <!-- Brand -->
         <div class="md:col-span-2">
           <div class="flex items-center gap-3 mb-4">
             <div class="w-10 h-10 rounded-lg bg-seagreen-500 flex items-center justify-center">
@@ -670,25 +629,19 @@
             </div>
             <span class="font-display font-bold text-lg text-white">Clean Cooking in Schools</span>
           </div>
-          <p class="text-white/50 text-sm leading-relaxed max-w-md mb-6">
-            A global partnership accelerating the transition to clean cooking in schools, connecting energy and food systems for a healthier, sustainable future.
-          </p>
+          <p class="text-white/50 text-sm leading-relaxed max-w-md mb-6">A global partnership accelerating the transition to clean cooking in schools, connecting energy and food systems for a healthier, sustainable future.</p>
           <p class="text-white/30 text-xs">Hosted by Sustainable Energy for All (SEforALL)</p>
         </div>
-
-        <!-- Quick links -->
         <div>
           <h4 class="text-white font-semibold mb-4">Quick Links</h4>
           <ul class="space-y-2">
             <li><a href="#about" class="text-white/50 hover:text-white text-sm transition">About</a></li>
+            <li><a href="#map" class="text-white/50 hover:text-white text-sm transition">Map</a></li>
             <li><a href="#impact" class="text-white/50 hover:text-white text-sm transition">Impact</a></li>
-            <li><a href="#pillars" class="text-white/50 hover:text-white text-sm transition">Our Approach</a></li>
+            <li><a href="#case-studies" class="text-white/50 hover:text-white text-sm transition">Case Studies</a></li>
             <li><a href="#partners" class="text-white/50 hover:text-white text-sm transition">Partners</a></li>
-            <li><a href="#donate" class="text-white/50 hover:text-white text-sm transition">Donate</a></li>
           </ul>
         </div>
-
-        <!-- Contact -->
         <div>
           <h4 class="text-white font-semibold mb-4">Get in Touch</h4>
           <ul class="space-y-2">
@@ -706,7 +659,6 @@
           </div>
         </div>
       </div>
-
       <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
         <p class="text-white/30 text-sm">&copy; 2025 Platform for Clean Cooking in Schools. All rights reserved.</p>
         <div class="flex gap-6">
@@ -717,6 +669,8 @@
     </div>
   </footer>
 
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

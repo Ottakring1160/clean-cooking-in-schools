@@ -1,71 +1,27 @@
-/* ========== Base & Resets ========== */
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  overflow-x: hidden;
-}
+/* ========== Base ========== */
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
 
 /* ========== Navbar ========== */
-#navbar {
-  background: transparent;
-}
-
+#navbar { background: transparent; }
 #navbar.scrolled {
   background: rgba(11, 29, 58, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
 }
-
-#navbar.scrolled .nav-brand-text {
-  color: white;
-}
+#navbar.scrolled .nav-brand-text { color: white; }
 
 /* ========== Animations ========== */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes pulse-glow { 0%, 100% { opacity: 0.15; transform: scale(1); } 50% { opacity: 0.25; transform: scale(1.05); } }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.15; transform: scale(1); }
-  50% { opacity: 0.25; transform: scale(1.05); }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.8s ease-out both;
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out both;
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-.hero-glow {
-  animation: pulse-glow 6s ease-in-out infinite;
-}
-
+.animate-fade-in { animation: fadeIn 0.8s ease-out both; }
+.animate-fade-in-up { animation: fadeInUp 0.8s ease-out both; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.hero-glow { animation: pulse-glow 6s ease-in-out infinite; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
 .delay-500 { animation-delay: 500ms; }
@@ -77,49 +33,135 @@ body {
   transform: translateY(40px);
   transition: opacity 0.7s ease-out, transform 0.7s ease-out;
 }
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Stagger children */
+.reveal.active { opacity: 1; transform: translateY(0); }
 .reveal:nth-child(2) { transition-delay: 0.1s; }
 .reveal:nth-child(3) { transition-delay: 0.2s; }
 .reveal:nth-child(4) { transition-delay: 0.3s; }
 
-/* ========== Donate tier selection ========== */
-.donate-tier {
-  cursor: pointer;
+/* ========== Donate card ========== */
+.amount-btn.selected {
+  border-color: #00A878 !important;
+  background-color: rgba(0, 168, 120, 0.08);
+  color: #008A63;
+}
+.donate-toggle.active {
+  background: white;
+  color: #0B1D3A;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.donate-toggle:not(.active) {
+  background: transparent;
+  color: #9ca3af;
 }
 
-.donate-tier.selected {
-  border-color: white !important;
-  background: rgba(255, 255, 255, 0.25) !important;
-  transform: scale(1.05);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+/* ========== Partner carousel ========== */
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-scroll {
+  animation: scroll 40s linear infinite;
+}
+.animate-scroll:hover {
+  animation-play-state: paused;
 }
 
-/* ========== Counter animation ========== */
-.counter-wrapper {
-  display: inline-flex;
-  align-items: baseline;
+/* ========== Circle progress ========== */
+.circle-progress {
+  transition: stroke-dashoffset 2s ease-out;
 }
 
-/* ========== Smooth section scroll offset for navbar ========== */
-section[id] {
-  scroll-margin-top: 80px;
+/* ========== Leaflet map overrides ========== */
+#school-map {
+  z-index: 1;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 16px !important;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15) !important;
+  padding: 0 !important;
+}
+.leaflet-popup-content {
+  margin: 0 !important;
+  min-width: 220px;
+}
+.leaflet-popup-tip {
+  box-shadow: none !important;
+}
+.school-popup {
+  padding: 16px 20px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.school-popup h4 {
+  font-family: 'DM Sans', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: #0B1D3A;
+  margin: 0 0 4px;
+}
+.school-popup .country {
+  color: #00A878;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+.school-popup p {
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+.school-popup .tag {
+  display: inline-block;
+  background: rgba(0, 168, 120, 0.1);
+  color: #008A63;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-top: 8px;
+  font-weight: 500;
 }
 
-/* ========== Responsive tweaks ========== */
+/* Custom marker */
+.custom-marker {
+  background: #00A878;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  width: 16px !important;
+  height: 16px !important;
+  margin-left: -8px !important;
+  margin-top: -8px !important;
+}
+.custom-marker.planned {
+  background: #F26522;
+}
+.custom-marker.assessment {
+  background: #F5A623;
+}
+.custom-marker.cluster {
+  background: #00A878;
+  width: 36px !important;
+  height: 36px !important;
+  margin-left: -18px !important;
+  margin-top: -18px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ========== Section scroll offset ========== */
+section[id] { scroll-margin-top: 80px; }
+
+/* ========== Mobile ========== */
 @media (max-width: 768px) {
-  .hero-glow {
-    display: none;
-  }
+  .hero-glow { display: none; }
 }
 
-/* ========== Selection color ========== */
-::selection {
-  background: rgba(0, 168, 120, 0.3);
-  color: inherit;
-}
+/* ========== Selection ========== */
+::selection { background: rgba(0, 168, 120, 0.3); color: inherit; }
