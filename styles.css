@@ -1,0 +1,125 @@
+/* ========== Base & Resets ========== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* ========== Navbar ========== */
+#navbar {
+  background: transparent;
+}
+
+#navbar.scrolled {
+  background: rgba(11, 29, 58, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+}
+
+#navbar.scrolled .nav-brand-text {
+  color: white;
+}
+
+/* ========== Animations ========== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.25; transform: scale(1.05); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out both;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out both;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.hero-glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-1000 { animation-delay: 1000ms; }
+
+/* ========== Scroll Reveal ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children */
+.reveal:nth-child(2) { transition-delay: 0.1s; }
+.reveal:nth-child(3) { transition-delay: 0.2s; }
+.reveal:nth-child(4) { transition-delay: 0.3s; }
+
+/* ========== Donate tier selection ========== */
+.donate-tier {
+  cursor: pointer;
+}
+
+.donate-tier.selected {
+  border-color: white !important;
+  background: rgba(255, 255, 255, 0.25) !important;
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ========== Counter animation ========== */
+.counter-wrapper {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+/* ========== Smooth section scroll offset for navbar ========== */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* ========== Responsive tweaks ========== */
+@media (max-width: 768px) {
+  .hero-glow {
+    display: none;
+  }
+}
+
+/* ========== Selection color ========== */
+::selection {
+  background: rgba(0, 168, 120, 0.3);
+  color: inherit;
+}
