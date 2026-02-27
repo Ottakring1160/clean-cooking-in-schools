@@ -38,9 +38,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 md:h-20">
         <a href="#" class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-seagreen-500 flex items-center justify-center">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/></svg>
-          </div>
+          <img src="images/seforall-logo.png" alt="SEforALL" class="h-10 w-auto brightness-0 invert" />
           <span class="font-display font-bold text-lg text-white nav-brand-text">Clean Cooking in Schools</span>
         </a>
         <div class="hidden md:flex items-center gap-8">
@@ -71,10 +69,10 @@
   <!-- ========== HERO (Charity Water style) ========== -->
   <header class="relative min-h-screen bg-navy-900 overflow-hidden">
     <div class="absolute inset-0">
-      <div class="absolute inset-0 bg-gradient-to-br from-navy-900 via-navy-800 to-seagreen-600/30"></div>
-      <div class="hero-glow absolute top-1/4 -right-32 w-[600px] h-[600px] bg-seagreen-500/20 rounded-full blur-[120px]"></div>
-      <div class="hero-glow absolute bottom-0 left-0 w-[400px] h-[400px] bg-flame-500/15 rounded-full blur-[100px]"></div>
-      <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+      <img src="images/hero-school.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/85 to-navy-900/60"></div>
+      <div class="hero-glow absolute top-1/4 -right-32 w-[600px] h-[600px] bg-seagreen-500/15 rounded-full blur-[120px]"></div>
+      <div class="hero-glow absolute bottom-0 left-0 w-[400px] h-[400px] bg-flame-500/10 rounded-full blur-[100px]"></div>
     </div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 min-h-screen flex items-center">
@@ -155,6 +153,11 @@
       <div class="text-center mb-16 reveal">
         <span class="inline-block text-seagreen-500 font-semibold text-sm uppercase tracking-wider mb-3">Why This Matters</span>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900">The Challenge &amp; The Opportunity</h2>
+      </div>
+      <div class="reveal mb-12 rounded-3xl overflow-hidden h-64 md:h-80 relative">
+        <img src="images/uganda-cooking-hut.jpg" alt="Traditional cooking in a school kitchen" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+        <p class="absolute bottom-4 left-6 text-white/80 text-sm font-medium">A typical school kitchen using traditional biomass cooking methods</p>
       </div>
       <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
         <div class="reveal bg-gradient-to-br from-red-50 to-orange-50 border border-red-100 rounded-3xl p-8 lg:p-10">
@@ -327,11 +330,12 @@
       <div class="grid lg:grid-cols-3 gap-8">
         <!-- Case Study 1: Tanzania (real data) -->
         <div class="reveal lg:col-span-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden group hover:border-seagreen-500/30 transition-all">
-          <div class="h-48 bg-gradient-to-br from-seagreen-600 to-seagreen-500 flex items-center justify-center relative overflow-hidden">
-            <div class="absolute inset-0 bg-black/10"></div>
-            <div class="relative text-center p-6">
-              <span class="text-seagreen-100 text-sm font-medium uppercase tracking-wider">Featured</span>
-              <h3 class="font-display text-3xl font-bold text-white mt-2">Tanzania</h3>
+          <div class="h-48 relative overflow-hidden">
+            <img src="images/clean-cooking.jpg" alt="Clean cooking in Tanzania school" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 text-left p-6">
+              <span class="text-seagreen-300 text-sm font-medium uppercase tracking-wider">Featured</span>
+              <h3 class="font-display text-3xl font-bold text-white mt-1">Tanzania</h3>
               <p class="text-white/80 text-sm mt-1">Kibasila Primary School &mdash; Dar es Salaam</p>
             </div>
           </div>
@@ -362,8 +366,10 @@
         <!-- Case Studies 2 & 3 (placeholders) -->
         <div class="space-y-8">
           <div class="reveal bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden hover:border-flame-500/30 transition-all">
-            <div class="h-32 bg-gradient-to-br from-flame-600 to-flame-500 flex items-center justify-center">
-              <div class="text-center">
+            <div class="h-32 relative overflow-hidden">
+              <img src="images/africa-school-girls.jpg" alt="School girls in Africa" class="absolute inset-0 w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-4">
                 <h3 class="font-display text-2xl font-bold text-white">Rwanda</h3>
                 <p class="text-white/80 text-xs mt-1">Pilot programme &mdash; Coming 2026</p>
               </div>
@@ -377,8 +383,10 @@
           </div>
 
           <div class="reveal bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden hover:border-gold-400/30 transition-all">
-            <div class="h-32 bg-gradient-to-br from-gold-500 to-gold-400 flex items-center justify-center">
-              <div class="text-center">
+            <div class="h-32 relative overflow-hidden">
+              <img src="images/togo-cooking.jpg" alt="Cooking in Africa" class="absolute inset-0 w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-4">
                 <h3 class="font-display text-2xl font-bold text-white">Kenya</h3>
                 <p class="text-white/80 text-xs mt-1">Feasibility assessment underway</p>
               </div>
@@ -596,10 +604,10 @@
   </section>
 
   <!-- ========== DONATE CTA (bottom) ========== -->
-  <section id="donate" class="py-24 lg:py-32 bg-gradient-to-br from-flame-500 via-flame-600 to-flame-500 relative overflow-hidden">
+  <section id="donate" class="py-24 lg:py-32 relative overflow-hidden">
     <div class="absolute inset-0">
-      <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-[120px]"></div>
-      <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gold-500/20 rounded-full blur-[100px]"></div>
+      <img src="images/charambe-school.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-top" />
+      <div class="absolute inset-0 bg-gradient-to-br from-flame-600/90 via-flame-500/85 to-flame-600/90"></div>
     </div>
     <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <div class="reveal">
@@ -624,9 +632,7 @@
       <div class="grid md:grid-cols-4 gap-8 pb-12 border-b border-white/10">
         <div class="md:col-span-2">
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-lg bg-seagreen-500 flex items-center justify-center">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
-            </div>
+            <img src="images/seforall-logo.png" alt="SEforALL" class="h-10 w-auto brightness-0 invert" />
             <span class="font-display font-bold text-lg text-white">Clean Cooking in Schools</span>
           </div>
           <p class="text-white/50 text-sm leading-relaxed max-w-md mb-6">A global partnership accelerating the transition to clean cooking in schools, connecting energy and food systems for a healthier, sustainable future.</p>
